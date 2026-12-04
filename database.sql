@@ -1,0 +1,50 @@
+CREATE TABLE IF NOT EXISTS users(
+ id_user INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ nama VARCHAR(100) NOT NULL,
+ email VARCHAR(100) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL,
+ role ENUM('donatur','penerima','admin') NOT NULL DEFAULT 'penerima',
+ telepon VARCHAR(20) NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS kategori(
+ id_kategori INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ nama_kategori VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS makanan(
+ id_makanan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ id_donatur INT UNSIGNED NOT NULL,
+ id_kategori INT UNSIGNED NOT NULL,
+ nama VARCHAR(120) NOT NULL,
+ deskripsi TEXT NULL,
+ lokasi VARCHAR(150) NOT NULL,
+ foto VARCHAR(100) NULL,
+ porsi_total INT NOT NULL,
+ porsi_tersedia INT NOT NULL,
+ batas_ambil DATETIME NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT chk_porsi CHECK (porsi_total>0 AND porsi_tersedia>=0 AND porsi_tersedia<=porsi_total),
+ CONSTRAINT fk_mk_donatur FOREIGN KEY(id_donatur) REFERENCES users(id_user) ON DELETE RESTRICT ON UPDATE CASCADE,
+ CONSTRAINT fk_mk_kategori FOREIGN KEY(id_kategori) REFERENCES kategori(id_kategori) ON DELETE RESTRICT ON UPDATE CASCADE,
+ INDEX idx_lokasi(lokasi), INDEX idx_batas(batas_ambil)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS klaim(
+ id_klaim INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ id_makanan INT UNSIGNED NOT NULL,
+ id_penerima INT UNSIGNED NOT NULL,
+ jumlah_porsi INT NOT NULL,
+ kode_klaim CHAR(8) NOT NULL UNIQUE,
+ status ENUM('menunggu','diambil','batal','kadaluarsa') NOT NULL DEFAULT 'menunggu',
+ tanggal_klaim TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT chk_jumlah CHECK (jumlah_porsi>0),
+ CONSTRAINT fk_kl_makanan FOREIGN KEY(id_makanan) REFERENCES makanan(id_makanan) ON DELETE RESTRICT ON UPDATE CASCADE,
+ CONSTRAINT fk_kl_penerima FOREIGN KEY(id_penerima) REFERENCES users(id_user) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS konfirmasi_pengambilan(
+ id_konfirmasi INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ id_klaim INT UNSIGNED NOT NULL UNIQUE,
+ dikonfirmasi_oleh INT UNSIGNED NOT NULL,
+ waktu_konfirmasi TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_kf_klaim FOREIGN KEY(id_klaim) REFERENCES klaim(id_klaim) ON DELETE RESTRICT ON UPDATE CASCADE,
+ CONSTRAINT fk_kf_user FOREIGN KEY(dikonfirmasi_oleh) REFERENCES users(id_user) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;

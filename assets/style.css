@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --sr-primary: #059669;
+  --sr-primary-dark: #047857;
+  --sr-primary-soft: #D1FAE5;
+  --sr-bg: #EEF2F6;
+  --sr-card: #FFFFFF;
+  --sr-text-main: #0F172A;
+  --sr-text-muted: #475569;
+  --sr-accent: #F59E0B;
+  --sr-accent-soft: #FEF3C7;
+  --sr-border: #CBD5E1;
+  --sr-radius: 16px;
+  --sr-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --sr-shadow-hover: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--sr-bg);
+  color: var(--sr-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar dengan batas bawah tegas */
+.navbar-sr {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--sr-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  padding: 0.85rem 0;
+}
+
+.brand-logo {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--sr-primary-dark);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #10B981, #047857);
+  color: #fff;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.28);
+}
+
+.nav-link-sr {
+  font-weight: 600;
+  color: var(--sr-text-muted) !important;
+  padding: 0.5rem 0.95rem !important;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-sr:hover, .nav-link-sr.active {
+  color: var(--sr-primary-dark) !important;
+  background-color: var(--sr-primary-soft);
+}
+
+/* Hero Banner Berkontras */
+.hero-banner {
+  background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0D9488 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 2.25rem 2.5rem;
+  box-shadow: 0 12px 28px rgba(6, 78, 59, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ECFDF5;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+/* Buttons */
+.btn-sr-primary {
+  background-color: var(--sr-primary);
+  border-color: var(--sr-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.58rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-sr-primary:hover {
+  background-color: var(--sr-primary-dark);
+  border-color: var(--sr-primary-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Cards & Stats */
+.card-sr {
+  background: var(--sr-card);
+  border: 1px solid var(--sr-border);
+  border-radius: var(--sr-radius);
+  box-shadow: var(--sr-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card-food:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sr-shadow-hover);
+  border-color: #10B981;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--sr-border);
+  border-radius: var(--sr-radius);
+  padding: 1.25rem;
+  box-shadow: var(--sr-shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* Food Card Image & Variasi Warna Kategori */
+.food-img-wrapper {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-top-left-radius: calc(var(--sr-radius) - 1px);
+  border-top-right-radius: calc(var(--sr-radius) - 1px);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.food-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-food:hover .food-img-wrapper img {
+  transform: scale(1.04);
+}
+
+.food-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-theme-berat   { background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%); color: #C2410C; }
+.cat-theme-roti    { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #B45309; }
+.cat-theme-minuman { background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%); color: #0369A1; }
+.cat-theme-sayur   { background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%); color: #15803D; }
+.cat-theme-default { background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); color: #334155; }
+
+.badge-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #FFFFFF;
+  color: var(--sr-text-main);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.badge-deadline {
+  background-color: var(--sr-accent-soft);
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Progress Bar Stok */
+.progress-sr {
+  height: 8px;
+  border-radius: 999px;
+  background-color: #E2E8F0;
+  overflow: hidden;
+}
+
+.progress-sr .progress-bar {
+  background-color: var(--sr-primary);
+  border-radius: 999px;
+}
+
+/* Search Bar */
+.search-bar-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--sr-border);
+  border-radius: 16px;
+  padding: 0.9rem;
+  box-shadow: var(--sr-shadow);
+}
+
+.form-control-sr, .form-select-sr {
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background-color: #F8FAFC;
+  padding: 0.58rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.form-control-sr:focus, .form-select-sr:focus {
+  background-color: #FFFFFF;
+  border-color: var(--sr-primary);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+}
+
+/* Table Modern */
+.table-sr thead th {
+  background-color: #F1F5F9;
+  color: var(--sr-text-muted);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--sr-border);
+  padding: 0.85rem 1rem;
+}
+
+.table-sr tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-color: #E2E8F0;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--sr-primary) !important;
+  color: #fff !important;
+}
+.nav-pills .nav-link {
+  color: var(--sr-text-muted);
+  font-weight: 600;
+}
